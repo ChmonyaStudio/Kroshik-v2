@@ -83,4 +83,4 @@ See [CHANGELOG.md](CHANGELOG.md)
 
 ## Support
 
-GitHub Issues
+GitHub Issues (https://github.com/ChmonyaStudio/Kroshik-v2/issues)
