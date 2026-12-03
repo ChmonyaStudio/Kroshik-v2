@@ -1,0 +1,130 @@
+{
+    "tagMeta": {
+        "new":      { "label": "NEW",       "color": "#22C55E", "icon": "sparkles" },
+        "beta":     { "label": "BETA",      "color": "#F59E0B", "icon": "flask-conical" },
+        "update":   { "label": "UPDATE",    "color": "#3B82F6", "icon": "refresh-cw" },
+        "remaster": { "label": "REMASTER",  "color": "#A855F7", "icon": "palette" },
+        "patch":    { "label": "PATCH",     "color": "#06B6D4", "icon": "wrench" },
+        "fix":      { "label": "FIX",       "color": "#EF4444", "icon": "bug" },
+        "major":    { "label": "MAJOR",     "color": "#F97316", "icon": "zap" },
+        "rework":   { "label": "REWORK",    "color": "#EC4899", "icon": "hammer" }
+    },
+    "entries": [
+        {
+            "version": "3.4.0",
+            "date": "2026-12-03",
+            "title": "ExLoader Ready — Public Source Release",
+            "tag": "major",
+            "changes": [
+                { "type": "feat", "text": "Full source restructure for ExLoader compliance" },
+                { "type": "feat", "text": "Removed all network code (httplib, WinHTTP, Discord webhooks)" },
+                { "type": "feat", "text": "Third-party deps as source/submodules (ImGui, MinHook, nlohmann, stb)" },
+                { "type": "perf", "text": "ESP optimization: cached world-to-screen, throttled skeleton updates" },
+                { "type": "feat", "text": "Local AI integration via llama.cpp (GGUF, RAG context, streaming replies)" },
+                { "type": "feat", "text": "Logo loading fallback: .ico → .svg → .png via IconCache" },
+                { "type": "feat", "text": "Assets cleanup: removed 5800+ unused icon files" },
+                { "type": "feat", "text": "Config system: auto-save on exit/change, ChaCha20+zlib encryption" },
+                { "type": "feat", "text": "Menu: module status badges (READY/BETA/WORK/SOON), expanded Info tab" },
+                { "type": "feat", "text": "Build: Release x64, /MT runtime, no external .lib/.dll in repo" }
+            ]
+        },
+        {
+            "version": "3.3.0",
+            "date": "2026-10-17",
+            "title": "Aimbot FINAL — CreateMove найден, стрельба через GetUserCmd",
+            "tag": "major",
+            "changes": [
+                { "type": "feat", "text": "CreateMoveHook v28: найден CreateMove через _ReturnAddress() → call GetUserCmd → вычисление адреса GetUserCmd по rel32" },
+                { "type": "feat", "text": "Хук на GetUserCmd: перехват CUserCmd* и запись IN_ATTACK в m_nButtons (+0x48). Игра не вылетает, скелет не ломается" },
+                { "type": "feat", "text": "Legit & Rage split в Aimbot v41: Rage наводится на 360° без проверки стен и Smooth, Legit плавно с Humanize и ReactionTime" },
+                { "type": "feat", "text": "Silent Aim: запись углов в CUserCmd (+0x30) — камера не дёргается, пуля летит в голову (требует проверки offset)" },
+                { "type": "feat", "text": "NoSpread / NoRecoil: обнуление m_fAccuracyPenalty и m_predictableBaseAngle каждый тик" },
+                { "type": "feat", "text": "IN_JUMP очищается перед IN_ATTACK — прыжок больше не сбивает выстрел" },
+                { "type": "fix",  "text": "Вылеты при AUTO-BRUTE: убран перебор всех vtable, найден точный CreateMove = client.dll+0x15B5D07" },
+                { "type": "fix",  "text": "Скелет рисовался под картой: исправлено, потому что хук больше не ломает CGameEntitySystem" },
+                { "type": "fix",  "text": "Зависание при нажатии кнопки аима: устранено (trampoline 14 байт + SEH)" },
+                { "type": "tweak", "text": "Aimbot: FindBestTarget и ComputeAim разделены на Legit/Rage (разные FOV, trace, сглаживание)" },
+                { "type": "tweak", "text": "Aimbot: aimOnTarget для Rage всегда true (Silent Aim сам наведёт)" },
+                { "type": "tweak", "text": "CreateMoveHook: _ReturnAddress() + вычитание 5 байт (call rel32) для поиска GetUserCmd" },
+                { "type": "perf", "text": "GetUserCmd хук работает 64/сек без вылетов и лагов (проверено 11+ минут в матче)" }
+            ]
+        },
+        {
+            "version": "3.2.0",
+            "date": "2026-10-14",
+            "title": "Aimbot v30 — Full Suite",
+            "tag": "major",
+            "changes": [
+                { "type": "feat", "text": "Aimbot v30: слот обновляется всегда, независимо от aimbot (не устаревает при смене команды/раунда)" },
+                { "type": "feat", "text": "VisCheck v2: mask (m_bSpottedByMask) + raycast через IEngineTrace. Убран fallback true — больше не стреляет через стены" },
+                { "type": "feat", "text": "Autowall: проверка прострела стены через TraceRay с MASK_SHOT. Эвристика: тонкие стены (frac > 0.5) — простреливаются" },
+                { "type": "feat", "text": "AutoFire: автоматический выстрел через m_nButtons (MovementServices). Работает без cmd hook" },
+                { "type": "feat", "text": "RCS (Recoil Control System): компенсация отдачи через m_predictableBaseAngle в AimPunchServices" },
+                { "type": "feat", "text": "Triggerbot: стреляет если враг под прицелом (маленький FOV), независим от основного аима. Проверка ammo, стен, delay, hold mode" },
+                { "type": "feat", "text": "FindSlotOfEntity: расширенная диагностика (scanned/valid/matches) — видно, почему слот не находится" },
+                { "type": "feat", "text": "GetBonePos: перебор 7 offsets (0x1F0..0x170) для устойчивости к патчам CS2" },
+                { "type": "feat", "text": "Aimbot diagnostics: логи aim.scan/aim.set/aim.vis/aim.slot/aim.slot.nf/aim.aw.fail" },
+                { "type": "feat", "text": "OnRender: FOV-круг для Triggerbot (жёлтый), красный кружок + 'SLOT NOT FOUND' при s_localSlot < 0" },
+                { "type": "fix",  "text": "Menu::Legit::RCS — двойное определение (LNK2005). Убрано из .h, оставлено в .cpp" },
+                { "type": "fix",  "text": "MenuSearch: дубликат page.profiles — удалена вторая строка" },
+                { "type": "fix",  "text": "Sidebar::Init() — явный вызов в Menu::OnMenuInit()" },
+                { "type": "tweak", "text": "Aimbot: ComputeAim принимает rcsScale — RCS только для Legit, HvH = 0" },
+                { "type": "tweak", "text": "Triggerbot: проверка ammo один раз до цикла, а не на каждого врага" }
+            ]
+        },
+        {
+            "version": "3.1.0",
+            "date": "2026-10-10",
+            "title": "Chat, Bomb & Bugfixes",
+            "tag": "patch",
+            "changes": [
+                { "type": "feat", "text": "Chat Spammer: спам без открытия чата, All/Team, delay, random, multiline" },
+                { "type": "feat", "text": "Bomb HUD: таймер до взрыва, site A/B, кто дефузит, успеет ли" },
+                { "type": "feat", "text": "LastTickDefuse: авто-дефуз ровно к 0.0 секунде" },
+                { "type": "feat", "text": "NoSmoke world eraser (эвристики по C4 + smoke)" },
+                { "type": "feat", "text": "Fullbright через C_TonemapController2" },
+                { "type": "feat", "text": "Skybox Tint + Custom Fog" },
+                { "type": "feat", "text": "WeaponMods: NoSpread / InstantReload / FastSwitch / NoRecoil" },
+                { "type": "fix",  "text": "LNK2005 на Menu::Misc::Chat* — все определения в Menu.cpp, extern в Menu.h" },
+                { "type": "fix",  "text": "C2712 — убраны __try из функций с C++-объектами" },
+                { "type": "fix",  "text": "Неверная скобка в namespace Menu::Misc" },
+                { "type": "fix",  "text": "ESP: GetPlayerCount/GetPlayerPawn — единый namespace ESP" },
+                { "type": "fix",  "text": "RenderBombHud — вызов через ::Misc:: из Menu.cpp" },
+                { "type": "tweak", "text": "Обновлены оффсеты под билд 2026-10-10" },
+                { "type": "tweak", "text": "ResolveEnginePtr — расширенный скан с логом кандидатов" },
+                { "type": "tweak", "text": "IsHeapPtr — убрана мёртвая проверка верхней границы" }
+            ]
+        },
+        {
+            "version": "3.0.0",
+            "date": "2026-10-06",
+            "title": "Tactical Glass UI",
+            "tag": "rework",
+            "changes": [
+                { "type": "feat", "text": "Полностью новый интерфейс с нуля в стиле Tactical Glass" },
+                { "type": "feat", "text": "4 цветовые темы акцента: Orange, Cyan, Purple, Mono" },
+                { "type": "feat", "text": "Иконки Lucide вместо FontAwesome" },
+                { "type": "feat", "text": "Шрифт Inter (400/500/600)" },
+                { "type": "feat", "text": "JSON-конфиг с авто-бэкапами" },
+                { "type": "feat", "text": "HUD-визуализатор активных биндов" },
+                { "type": "feat", "text": "Встроенный preview справа (только на Visuals/Colors)" },
+                { "type": "feat", "text": "Страница Changelog из JSON" },
+                { "type": "feat", "text": "Performance overlay в футере и Debug" },
+                { "type": "tweak", "text": "Упрощены настройки анимаций (Slow/Normal/Fast/Off)" },
+                { "type": "fix", "text": "Исправлен поиск по Ctrl+F с корректным фокусом" },
+                { "type": "remove", "text": "Убран FontAwesome6" }
+            ]
+        },
+        {
+            "version": "2.0.0",
+            "date": "2026-09-01",
+            "title": "Kroshik v2 — Remaster",
+            "tag": "remaster",
+            "changes": [
+                { "type": "feat", "text": "Полностью переписан ESP модуль" },
+                { "type": "feat", "text": "Добавлена система конфигов" },
+                { "type": "tweak", "text": "Улучшена производительность рендера" }
+            ]
+        }
+    ]
+}

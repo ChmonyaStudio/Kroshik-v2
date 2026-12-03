@@ -1,0 +1,7 @@
+{
+    "autoSaveDelay": 30.0,
+    "autoSaveOnChange": false,
+    "autoSaveOnExit": true,
+    "hwidLockNew": false,
+    "loadOnStartup": true
+}
