@@ -1,0 +1,40 @@
+# Build outputs
+**/Release/
+**/Debug/
+**/x64/Release/
+**/x64/Debug/
+*.pdb
+*.obj
+*.tlog
+*.log
+*.ilk
+*.exp
+*.lib
+
+# Visual Studio
+.vs/
+*.user
+*.suo
+*.ncb
+*.vcxproj.filters
+
+# Output DLLs (build artifacts)
+*.dll
+!src/**/*.dll
+
+# Local config files
+*.ini
+config.ini
+local.ini
+
+# IDE
+.idea/
+*.swp
+*.swo
+
+# OS
+Thumbs.db
+.DS_Store
+
+# Packages
+packages/

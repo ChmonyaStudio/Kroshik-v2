@@ -1,0 +1,348 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <!-- ═══════════════════════════════════════════════════════════════════
+       PROJECT CONFIGURATIONS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       GLOBALS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>18.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{3d17f48f-e859-4730-8ead-9933964fd8f9}</ProjectGuid>
+    <RootNamespace>Kroshikv2</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <!-- ═══════════════════════════════════════════════════════════════════
+       CONFIGURATIONS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>DynamicLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v145</PlatformToolset>
+    <WholeProgramOptimization>false</WholeProgramOptimization>
+    <CharacterSet>Unicode</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <!-- ═══════════════════════════════════════════════════════════════════
+       IMPORTS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ImportGroup Label="ExtensionSettings" />
+  <ImportGroup Label="Shared" />
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <ImportGroup Label="PropertySheets" Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <Import Project="$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props" Condition="exists('$(UserRootDir)\Microsoft.Cpp.$(Platform).user.props')" Label="LocalAppDataPlatform" />
+  </ImportGroup>
+  <PropertyGroup Label="UserMacros" />
+  <!-- ═══════════════════════════════════════════════════════════════════
+       COMMON BUILD SETTINGS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ItemDefinitionGroup>
+    <ClCompile>
+      <!-- ─── Warnings / Conformance ─── -->
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <LanguageStandard>stdcpp23</LanguageStandard>
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+      <!-- ─── Include Directories ─── -->
+      <AdditionalIncludeDirectories>
+        $(ProjectDir)src;
+        $(ProjectDir)src\imgui;
+        $(ProjectDir)src\nanosvg;
+        $(ProjectDir)third_party;
+        $(ProjectDir)third_party\llama\include;
+        $(ProjectDir)src\kiero\minhook\include;
+        %(AdditionalIncludeDirectories)
+      </AdditionalIncludeDirectories>
+      <!-- ─── Code Generation ─── -->
+      <ExceptionHandling>Sync</ExceptionHandling>
+      <MultiProcessorCompilation>true</MultiProcessorCompilation>
+      <!-- ─── Misc ─── -->
+      <AdditionalOptions>/utf-8 %(AdditionalOptions)</AdditionalOptions>
+      <TreatWarningAsError>false</TreatWarningAsError>
+      <TreatSpecificWarningsAsErrors />
+    </ClCompile>
+    <Link>
+      <SubSystem>Windows</SubSystem>
+      <GenerateDebugInformation>true</GenerateDebugInformation>
+      <EnableUAC>false</EnableUAC>
+      <StackReserveSize>2097152</StackReserveSize>
+      <StackCommitSize>2097152</StackCommitSize>
+      <AdditionalDependencies>d3d11.lib;dxgi.lib;d3dcompiler.lib;winmm.lib;psapi.lib;%(AdditionalDependencies)</AdditionalDependencies>
+    </Link>
+    <Manifest>
+      <EnableSegmentHeap>true</EnableSegmentHeap>
+    </Manifest>
+  </ItemDefinitionGroup>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       PER-CONFIGURATION DEFINES
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <PreprocessorDefinitions>WIN32;_DEBUG;KROSHIKV2_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>WIN32;NDEBUG;KROSHIKV2_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <PreprocessorDefinitions>_DEBUG;KROSHIKV2_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <FunctionLevelLinking>true</FunctionLevelLinking>
+      <IntrinsicFunctions>true</IntrinsicFunctions>
+      <PreprocessorDefinitions>NDEBUG;KROSHIKV2_EXPORTS;_WINDOWS;_USRDLL;%(PreprocessorDefinitions)</PreprocessorDefinitions>
+      <RuntimeLibrary>MultiThreaded</RuntimeLibrary>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       HEADER FILES
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <!-- ─── CORE ─── -->
+    <ClInclude Include="src\Address.h" />
+    <ClInclude Include="src\framework.h" />
+    <ClInclude Include="src\pch.h" />
+    <ClInclude Include="src\SafeMemory.h" />
+    <ClInclude Include="src\Vector.h" />
+    <ClInclude Include="src\Entity.h" />
+    <ClInclude Include="src\interfaces.hpp" />
+    <ClInclude Include="src\client_dll.hpp" />
+    <ClInclude Include="src\engine2_dll.hpp" />
+    <ClInclude Include="src\materialsystem2_dll.hpp" />
+    <ClInclude Include="src\Offsets.hpp" />
+    <ClInclude Include="src\OffsetsEx.hpp" />
+    <!-- ─── HOOKS / SAFETY ─── -->
+    <ClInclude Include="src\Hooks.h" />
+    <ClInclude Include="src\CreateMoveHook.h" />
+    <ClInclude Include="src\safetyhook.hpp" />
+    <ClInclude Include="src\MinHook.h" />
+    <ClInclude Include="src\kiero\kiero.h" />
+    <ClInclude Include="src\Zydis.h" />
+    <ClInclude Include="src\Unload.h" />
+    <ClInclude Include="src\NetName.h" />
+    <!-- ─── CHEAT LOGIC ─── -->
+    <ClInclude Include="src\Cheat.h" />
+    <ClInclude Include="src\Aimbot.h" />
+    <ClInclude Include="src\Misc.h" />
+    <ClInclude Include="src\AntiAim.h" />
+    <ClInclude Include="src\ESP.h" />
+    <ClInclude Include="src\NadeHelper.h" />
+    <ClInclude Include="src\SpectatorList.h" />
+    <ClInclude Include="src\Movement.h" />
+    <ClInclude Include="src\Trace.h" />
+    <ClInclude Include="src\AutoPeek.h" />
+    <ClInclude Include="src\Chams.h" />
+    <ClInclude Include="src\ThirdPerson.h" />
+    <!-- ─── AI (Local LLM) ─── -->
+    <ClInclude Include="src\AI\ChatEngine.h" />
+    <ClInclude Include="src\AI\LlamaEngine.h" />
+    <ClInclude Include="src\CheatAPI.h" />
+    <!-- ─── IMGUI ─── -->
+    <ClInclude Include="src\imgui\color.h" />
+    <ClInclude Include="src\imgui\font.h" />
+    <ClInclude Include="src\imgui\imconfig.h" />
+    <ClInclude Include="src\imgui\imgui.h" />
+    <ClInclude Include="src\imgui\imgui_impl_dx11.h" />
+    <ClInclude Include="src\imgui\imgui_impl_win32.h" />
+    <ClInclude Include="src\imgui\imgui_internal.h" />
+    <ClInclude Include="src\imgui\imgui_settings.h" />
+    <ClInclude Include="src\imgui\imstb_rectpack.h" />
+    <ClInclude Include="src\imgui\imstb_textedit.h" />
+    <ClInclude Include="src\imgui\imstb_truetype.h" />
+    <!-- ─── NANOSVG ─── -->
+    <ClInclude Include="src\nanosvg\nanosvg.h" />
+    <ClInclude Include="src\nanosvg\nanosvgrast.h" />
+    <!-- ─── JSON ─── -->
+    <ClInclude Include="third_party\nlohmann\json.hpp" />
+    <!-- ─── ASSETS / TEXTURES ─── -->
+    <ClInclude Include="src\Assets.h" />
+    <ClInclude Include="src\TextureLoader.h" />
+    <ClInclude Include="src\SvgLoader.h" />
+    <ClInclude Include="src\IconCache.h" />
+    <ClInclude Include="src\MeshPreview.h" />
+    <ClInclude Include="src\StlPreview.h" />
+    <!-- ─── UI (KROSHIK v2) ─── -->
+    <ClInclude Include="src\Menu.h" />
+    <ClInclude Include="src\MenuStyle.h" />
+    <ClInclude Include="src\MenuAnim.h" />
+    <ClInclude Include="src\MenuLang.h" />
+    <ClInclude Include="src\MenuIcons.h" />
+    <ClInclude Include="src\IconsLucide.h" />
+    <ClInclude Include="src\MenuNav.h" />
+    <ClInclude Include="src\MenuWidgets.h" />
+    <ClInclude Include="src\MenuSidebar.h" />
+    <ClInclude Include="src\MenuSearch.h" />
+    <ClInclude Include="src\MenuPreview.h" />
+    <ClInclude Include="src\MenuPages.h" />
+    <ClInclude Include="src\MenuRender.h" />
+    <ClInclude Include="src\MenuPerf.h" />
+    <ClInclude Include="src\MenuChangelog.h" />
+    <ClInclude Include="src\KeybindHUD.h" />
+    <ClInclude Include="src\MenuTree.h" />
+    <ClInclude Include="src\MenuWip.h" />
+    <!-- ─── LEGACY UI ─── -->
+    <ClInclude Include="src\IconsFontAwesome6.h" />
+    <ClInclude Include="src\Lang.h" />
+    <ClInclude Include="src\Watermark.h" />
+    <ClInclude Include="src\Config.h" />
+    <ClInclude Include="src\Keybinds.h" />
+    <ClInclude Include="src\Splash.h" />
+    <ClInclude Include="src\steam_login.h" />
+    <ClInclude Include="src\KroshikFormat.h" />
+    <ClInclude Include="src\PanoramaUI.h" />
+  </ItemGroup>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       SOURCE FILES
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <!-- ─── MINHOOK (static) ─── -->
+    <ClCompile Include="src\kiero\minhook\src\hook.c" />
+    <ClCompile Include="src\kiero\minhook\src\trampoline.c" />
+    <ClCompile Include="src\kiero\minhook\src\buffer.c" />
+    <ClCompile Include="src\kiero\minhook\src\hde\hde64.c" />
+    <!-- ─── CORE ─── -->
+    <ClCompile Include="src\dllmain.cpp" />
+    <ClCompile Include="src\pch.cpp" />
+    <ClCompile Include="src\Entity.cpp" />
+    <ClCompile Include="src\safetyhook.cpp" />
+    <ClCompile Include="src\Zydis.c" />
+    <!-- ─── HOOKS ─── -->
+    <ClCompile Include="src\Hooks.cpp" />
+    <ClCompile Include="src\CreateMoveHook.cpp" />
+    <ClCompile Include="src\Unload.cpp" />
+    <ClCompile Include="src\NetName.cpp" />
+    <!-- ─── CHEAT ─── -->
+    <ClCompile Include="src\Cheat.cpp" />
+    <ClCompile Include="src\Aimbot.cpp" />
+    <ClCompile Include="src\Misc.cpp" />
+    <ClCompile Include="src\AntiAim.cpp" />
+    <ClCompile Include="src\ESP.cpp" />
+    <ClCompile Include="src\NadeHelper.cpp" />
+    <ClCompile Include="src\SpectatorList.cpp" />
+    <ClCompile Include="src\Movement.cpp" />
+    <ClCompile Include="src\Trace.cpp" />
+    <ClCompile Include="src\AutoPeek.cpp" />
+    <ClCompile Include="src\Chams.cpp" />
+    <ClCompile Include="src\ThirdPerson.cpp" />
+    <!-- ─── AI (Local LLM) ─── -->
+    <ClCompile Include="src\AI\LlamaEngine.cpp" />
+    <ClCompile Include="src\AI\MenuAI.cpp" />
+    <ClCompile Include="src\CheatAPI.cpp" />
+    <!-- ─── IMGUI ─── -->
+    <ClCompile Include="src\imgui\imgui.cpp" />
+    <ClCompile Include="src\imgui\imgui_demo.cpp" />
+    <ClCompile Include="src\imgui\imgui_draw.cpp" />
+    <ClCompile Include="src\imgui\imgui_impl_dx11.cpp" />
+    <ClCompile Include="src\imgui\imgui_impl_win32.cpp" />
+    <ClCompile Include="src\imgui\imgui_tables.cpp" />
+    <ClCompile Include="src\imgui\imgui_widgets.cpp" />
+    <!-- ─── ASSETS ─── -->
+    <ClCompile Include="src\TextureLoader.cpp" />
+    <ClCompile Include="src\SvgLoader.cpp" />
+    <ClCompile Include="src\IconCache.cpp" />
+    <ClCompile Include="src\MeshPreview.cpp" />
+    <ClCompile Include="src\StlPreview.cpp" />
+    <!-- ─── UI (KROSHIK v2) ─── -->
+    <ClCompile Include="src\Menu.cpp" />
+    <ClCompile Include="src\MenuAnim.cpp" />
+    <ClCompile Include="src\MenuLang.cpp" />
+    <ClCompile Include="src\MenuIcons.cpp" />
+    <ClCompile Include="src\MenuNav.cpp" />
+    <ClCompile Include="src\MenuPerf.cpp" />
+    <ClCompile Include="src\MenuChangelog.cpp" />
+    <ClCompile Include="src\KeybindHUD.cpp" />
+    <ClCompile Include="src\Watermark.cpp" />
+    <!-- ─── LEGACY UI ─── -->
+    <ClCompile Include="src\Lang.cpp" />
+    <ClCompile Include="src\Keybinds.cpp" />
+    <ClCompile Include="src\Splash.cpp" />
+    <ClCompile Include="src\steam_login.cpp" />
+    <ClCompile Include="src\KroshikFormat.cpp" />
+    <ClCompile Include="src\Config.cpp" />
+    <ClCompile Include="src\PanoramaUI.cpp" />
+  </ItemGroup>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       RESOURCES & ASSETS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <ItemGroup>
+    <Image Include="..\assets\logo.ico" />
+    <Image Include="..\assets\logo.png" />
+  </ItemGroup>
+  <ItemGroup>
+    <Media Include="..\assets\startup.wav" />
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="packages.config" />
+    <None Include="..\assets\changelog.json" />
+    <None Include="..\assets\lang\uk.json" />
+    <None Include="..\assets\lang\tr.json" />
+  </ItemGroup>
+  <!-- ═══════════════════════════════════════════════════════════════════
+       TARGETS & IMPORTS
+       ═══════════════════════════════════════════════════════════════════ -->
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ImportGroup Label="ExtensionTargets">
+    <Import Project="packages\zlib-msvc-x64.1.2.11.8900\build\native\zlib-msvc-x64.targets" Condition="Exists('packages\zlib-msvc-x64.1.2.11.8900\build\native\zlib-msvc-x64.targets')" />
+  </ImportGroup>
+  <Target Name="EnsureNuGetPackageBuildImports" BeforeTargets="PrepareForBuild">
+    <PropertyGroup>
+      <ErrorText>Данный проект ссылается на пакеты NuGet, отсутствующие на этом компьютере. Используйте восстановление пакетов NuGet, чтобы скачать их. Дополнительную информацию см. по адресу: http://go.microsoft.com/fwlink/?LinkID=322105. Отсутствует следующий файл: {0}.</ErrorText>
+    </PropertyGroup>
+    <Error Condition="!Exists('packages\zlib-msvc-x64.1.2.11.8900\build\native\zlib-msvc-x64.targets')" Text="$([System.String]::Format('$(ErrorText)', 'packages\zlib-msvc-x64.1.2.11.8900\build\native\zlib-msvc-x64.targets'))" />
+  </Target>
+</Project>
