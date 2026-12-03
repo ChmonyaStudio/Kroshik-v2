@@ -84,3 +84,6 @@ See [CHANGELOG.md](CHANGELOG.md)
 ## Support
 
 GitHub Issues (https://github.com/ChmonyaStudio/Kroshik-v2/issues)
+
+## Contacts
+Telegram: https://t.me/kroshikv2
